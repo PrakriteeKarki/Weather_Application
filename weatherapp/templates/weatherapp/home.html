@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container d-flex justify-content-center align-items-center"style="height:100vh;">
+        <div class="input-form mt-5">
+            <form method="GET" action="{% url 'home' %}">
+            <input type="text" name="city" placeholder="Enter city name.">
+            <button class="btn btn-primary">Search</button>
+            </form>
+       
+        <div class="card text-center">
+            <div class="card-body">
+                <h1 class="card-title">{{ weather.city }}</h1>
+                <h2 class="card-title"> {{ weather.temperature }}˚C </h2>
+                <img src="https://openweathermap.org/img/wn/{{weather.icon}}@2x.png" alt="Weather icon">
+                <p class="card-text">{{ weather.description }}</p>
+                <p class="card-text">Wind:{{ weather.wind }} | Humidity:{{ weather.humidity }} </p>
+            </div>
+ </div>
+        </div>
+    </div>
+</body>
+</html>
